@@ -36,7 +36,7 @@ COLLECTION_NAME = "eds_documents"
 
 # Maximum distance allowed for a retrieved document chunk to be considered relevant.
 # Chunks above this threshold will not be attached as sources.
-MAX_SOURCE_DISTANCE = 1.15
+MAX_SOURCE_DISTANCE = 1.55
 
 
 def get_db_collection():
@@ -218,6 +218,8 @@ def chat(question: Question):
     system_prompt = f"""You are the EDS information assistant.
 
 Answer the user's question clearly and accurately using the retrieved EDS sources as your primary evidence.
+
+NOTE: "EDS" stands for "Environmental Defence Society". Treat these two terms as completely identical.
 
 STRICT RULES:
 1. ONLY USE PROVIDED CONTEXT: Answer the user question using ONLY facts directly mentioned in the <context> tags below.

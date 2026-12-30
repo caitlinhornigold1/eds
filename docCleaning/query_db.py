@@ -5,8 +5,8 @@ import chromadb
 chroma_client = chromadb.PersistentClient(path="../edstest/my_vector_db")
 collection = chroma_client.get_collection(name="eds_documents")
 
-# 2. Define your search term
-search_query = "What is the policy on electricity and LNG?"
+# 2. Define search term
+search_query = "Who is the CEO of EDS?"
 
 # 3. Query the collection for the Top 2 matches
 results = collection.query(query_texts=[search_query], n_results=2)

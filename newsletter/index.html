@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDS Newsletter Studio</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">✳</span>
+                <div>
+                    <h1>EDS Newsletter Studio</h1>
+                    <p>Environmental Defence Society</p>
+                </div>
+            </div>
+            <span class="header-label">AI Newsletter Generator</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Create a newsletter</h2>
+            <p>
+                Generate informative newsletters using EDS reports,
+                submissions and publications.
+            </p>
+        </section>
+
+        <section class="generator panel">
+
+            <div class="form-group">
+                <label for="prompt">What would you like your newsletter to cover?</label>
+                <textarea
+                    id="prompt"
+                    placeholder="e.g. Write a newsletter about recent freshwater policy developments in New Zealand..."
+                    rows="5"
+                ></textarea>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="tone">Tone</label>
+                    <select id="tone">
+                        <option value="professional">Professional</option>
+                        <option value="professional but approachable">Professional but approachable</option>
+                        <option value="informative">Informative</option>
+                        <option value="engaging">Engaging</option>
+                        <option value="conversational">Conversational</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="length">Length</label>
+                    <select id="length">
+                        <option value="short">Short</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="long">Long</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="sources-container">
+
+                <div class="sources-heading">
+                    <div>
+                        <h3>Source documents</h3>
+                        <p>Choose specific documents or let AI find relevant sources automatically.</p>
+                    </div>
+
+                    <button type="button" id="toggleSources" class="text-button">
+                        Show sources
+                    </button>
+                </div>
+
+                <div id="sourceSelection" class="source-selection hidden">
+                    <div class="source-actions">
+                        <span id="sourceCount">Loading sources...</span>
+                        <button type="button" id="clearSources" class="text-button">
+                            Clear selection
+                        </button>
+                    </div>
+
+                    <div id="sourceList" class="source-list"></div>
+                </div>
+
+            </div>
+
+            <button id="generateButton" class="generate-button">
+                <span id="buttonText">✦ Generate newsletter</span>
+            </button>
+
+            <p id="statusMessage" class="status-message"></p>
+
+        </section>
+
+        <section id="results" class="results hidden">
+
+            <div class="results-heading">
+                <div>
+                    <h2>Your newsletter</h2>
+                    <p>Edit the generated content directly below.</p>
+                </div>
+
+                <button id="copyButton" class="secondary-button">
+                    Copy newsletter
+                </button>
+            </div>
+
+            <div id="newsletterEditor" class="newsletter-editor panel" contenteditable="true">
+            </div>
+
+            <section class="explanations panel">
+
+                <div class="explanations-heading">
+                    <div>
+                        <h2>Sources & explanations</h2>
+                        <p>Review the documents used to generate your newsletter.</p>
+                    </div>
+                    <span id="sourceTotal" class="source-total"></span>
+                </div>
+
+                <div id="explanationList"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Environmental Defence Society · Newsletter Studio</p>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>
